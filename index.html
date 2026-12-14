@@ -46,7 +46,7 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
   <button onclick="refreshIncome()">Refresh Cashback - LIVE</button>
 </div>
 
-<div class="card"><h3>Wallet</h3><button onclick="connect()">Connect Wallet</button><p id="addr">Not Connected</p><p>MGG: <span id="mggBal">-</span> | BNB: <span id="bnbBal">-</span> | ID: <span id="myId">-</span></p><label>Contract Address - Fixed</label><input id="contractAddr" value="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9" readonly style="background:#222;color:#00ff88"><label>Affiliate / Referrer Address</label><p id="affDisplay" style="color:#00ff88;font-size:12px">First user = 0x000...0, Others = link ?ref=</p><input id="referrer" value="0x843162bFc44b13dAAdB13652681b3902332f324D"><button class="approve" onclick="refresh()">Refresh Balance</button></div>
+<div class="card"><h3>Wallet</h3><button onclick="connect()">Connect Wallet</button><p id="addr">Not Connected</p><p>MGG: <span id="mggBal">-</span> | BNB: <span id="bnbBal">-</span> | ID: <span id="myId">-</span></p><label>Contract Address - Fixed</label><input id="contractAddr" value="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9" readonly style="background:#222;color:#00ff88"><label>Affiliate / Referrer Address</label><p id="affDisplay" style="color:#00ff88;font-size:12px">First user = 0x000...0, Others = link ?ref=</p><input id="referrer" value="0x843162bFc44b13dAAdB13652681b3902332f324D"></div>
 
 <div class="card" style="border:2px solid #00aaff">
   <h3 style="color:#00aaff;margin-top:0">🔍 View Account by ID</h3>
@@ -89,6 +89,15 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
   </div>
   <h2 id="loyPkgTotal" style="margin:2px 0 8px 0;color:#00aaff">0 MGG</h2>
   <div id="loyPkgBreakdown" style="font-size:12px;line-height:1.6;color:#ccc">-</div>
+</div>
+
+<div class="card" style="border:2px solid #00e676">
+  <h3 style="color:#00e676;margin-top:0">LOYALTY CASHBACK - LIVE</h3>
+  <p>Loyalty Pending: <span id="loyPending">-</span> MGG</p>
+  <p>Community Pending: <span id="comPending">-</span> MGG</p>
+  <p>Status: <span id="loyStatus">-</span></p>
+  <button onclick="triggerAuto()">LOYALTY - Check Live</button>
+  <button onclick="refresh()">Refresh Balance</button>
 </div>
 
 <h2 style="text-align:center;color:#f5c518">RECHARGE - 12 Levels</h2>
@@ -457,7 +466,7 @@ async function refresh(){
 }
 async function approve(lvl,amt){ if(!signer){ alert("आधी Connect Wallet करा!"); return; } if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; } let ab=el("approveBtn"+lvl); if(ab){ab.disabled=true; ab.innerText="Approving... Wait";} try{ let c=getContractAddr(); let tok=new ethers.Contract(TOKEN,ercAbi,signer); let tx=await tok.approve(c,ethers.utils.parseEther(amt.toString())); await tx.wait(); alert("Approve Done"); await refresh(); await updatePackageButtons(); }catch(e){ alert("Approve Failed"); if(ab){ab.disabled=false; ab.innerText="Approve MGG";} } }
 async function buy(lvl){ if(!signer){ alert("आधी Connect Wallet करा!"); return; } if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; } let bb=el("buyBtn"+lvl); if(bb){bb.disabled=true; bb.innerText="Buying... Wait";} try{ let c=getContractAddr(); let raw=(el("referrer").value||"").trim(); let ref="0x0000000000000000000000000000000000000000"; if(raw.startsWith("0x") && raw.length===42){ ref=raw; } if(userAddr && ref.toLowerCase()===userAddr.toLowerCase()){ alert("SELF REFER NOT ALLOWED!"); el("referrer").value="0x0000000000000000000000000000000000000000"; if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;} return; } let ct=new ethers.Contract(c,abi,signer); let tx=await ct.buyPackage(lvl,ref); await tx.wait(); saveOwned(lvl); lockCard(lvl); alert("Buy Done"); await refresh(); }catch(e){ let msg=(e && e.message) ? e.message : String(e); alert("BUY FAILED: "+msg.slice(0,500)); if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;} } }
-async function triggerAuto(){ try{ let c=getContractAddr(); let ct=new ethers.Contract(c,abi,signer); let tx=await ct.triggerAuto(userAddr); await tx.wait(); alert("LIVE Done - Now Press Refresh Cashback"); await refreshIncome(); }catch(e){ alert("Transaction failed. Try again."); } }
+async function triggerAuto(){ if(!signer){ alert("आधी Connect Wallet करा!"); return; } setText("loyStatus","⏳ ट्रान्झॅक्शन पाठवत आहे..."); try{ let c=getContractAddr(); let ct=new ethers.Contract(c,abi,signer); let tx=await ct.triggerAuto(userAddr); setText("loyStatus","⏳ कन्फर्म होत आहे..."); await tx.wait(); setText("loyStatus","✅ पूर्ण झाले!"); alert("LIVE Done - Loyalty जमा झाले!"); await refreshIncome(); await refresh(); }catch(e){ setText("loyStatus","❌ अयशस्वी"); alert("Transaction failed. Try again."); } }
 async function updatePerPackage(ct, statuses){
   try{
     let fmt2=(v)=>{ try{return Number(ethers.utils.formatEther(v)).toLocaleString(undefined,{maximumFractionDigits:2});}catch(e){return "0";} };
