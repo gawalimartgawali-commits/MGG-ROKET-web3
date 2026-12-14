@@ -507,7 +507,7 @@ async function refreshIncome(){
         totalComm += cLvlAmt;
         totalLoy += lLvlAmt;
         let cState = (st.ul && st.ul.has) ? "Active" : "Done";
-        let retop = (loyCap > 0) ? Math.floor(lLvlAmt / loyCap) : 0;
+        let capMgg = (pkgs[i] ? pkgs[i][1] * 3 : 0); let retop = (capMgg > 0) ? Math.floor(lLvlAmt / capMgg) : 0;
         comHtml += '<div>Level '+(i+1)+': <b style="color:#ff88cc">'+cLvlAmt.toLocaleString(undefined,{maximumFractionDigits:2})+' MGG</b> <span style="color:#aaa">('+cState+')</span></div>';
         loyHtml += '<div>Level '+(i+1)+': <b style="color:#00aaff">'+lLvlAmt.toLocaleString(undefined,{maximumFractionDigits:2})+' MGG</b> <span style="color:#aaa">(Retopup '+retop+'/5)</span></div>';
       }
