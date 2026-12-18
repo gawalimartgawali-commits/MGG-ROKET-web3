@@ -71,7 +71,6 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
   <button onclick="showAffiliates()">Show My Affiliates - LIVE</button>
 </div>
 
-
 <div class="card" style="border:1px solid #ff88cc;background:#1a1a1a">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
     <h3 style="color:#ff88cc;margin:0">Community Package Total</h3>
@@ -84,7 +83,7 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
 <div class="card" style="border:1px solid #00aaff;background:#1a1a1a">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
     <h3 style="color:#00aaff;margin:0">Loyalty Package Total</h3>
-    <span id="loyPkgLevels" style="background:#0d2336;color:#00aaff;border:1px solid #00aaff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:bold">0 Levels</span>
+    <span id="loyPkgLevels" style="background:#0d2336;color:#00aaff;border:1px solid #00aaff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:bold">0 Levels • Retopup: <b id="loyRetopTotal">0</b></span>
   </div>
   <h2 id="loyPkgTotal" style="margin:2px 0 8px 0;color:#00aaff">0 MGG</h2>
   <div id="loyPkgBreakdown" style="font-size:12px;line-height:1.6;color:#ccc">-</div>
@@ -100,162 +99,81 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
 </div>
 
 <h2 style="text-align:center;color:#f5c518">RECHARGE - 12 Levels</h2>
-<div id="pkgs">
-<div id="pkgCard1" class="card">
-<h3>P1 - 1,000 MGG</h3>
-<p>Affiliate: 0 | Loyalty Cap: 3,000 | Community Cap: 100</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">600 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP1">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG1">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">200 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP1">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">100 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP1">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC1">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD1">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn1" class="approve" onclick="approve(1,1000)">Approve MGG</button><button id="buyBtn1" onclick="buy(1)">Recharge P1</button></div>
-<p id="pkgStatus1" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard2" class="card">
-<h3>P2 - 2,000 MGG</h3>
-<p>Affiliate: 1 | Loyalty Cap: 6,000 | Community Cap: 200</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">1,200 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP2">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG2">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">400 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP2">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">200 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP2">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC2">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD2">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn2" class="approve" onclick="approve(2,2000)">Approve MGG</button><button id="buyBtn2" onclick="buy(2)">Recharge P2</button></div>
-<p id="pkgStatus2" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard3" class="card">
-<h3>P3 - 5,000 MGG</h3>
-<p>Affiliate: 2 | Loyalty Cap: 15,000 | Community Cap: 500</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">3,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP3">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG3">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">1,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP3">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">500 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP3">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC3">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD3">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn3" class="approve" onclick="approve(3,5000)">Approve MGG</button><button id="buyBtn3" onclick="buy(3)">Recharge P3</button></div>
-<p id="pkgStatus3" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard4" class="card">
-<h3>P4 - 10,000 MGG</h3>
-<p>Affiliate: 3 | Loyalty Cap: 30,000 | Community Cap: 1,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">6,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP4">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG4">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">2,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP4">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">1,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP4">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC4">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD4">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn4" class="approve" onclick="approve(4,10000)">Approve MGG</button><button id="buyBtn4" onclick="buy(4)">Recharge P4</button></div>
-<p id="pkgStatus4" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard5" class="card">
-<h3>P5 - 20,000 MGG</h3>
-<p>Affiliate: 5 | Loyalty Cap: 60,000 | Community Cap: 2,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">12,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP5">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG5">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">4,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP5">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">2,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP5">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC5">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD5">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn5" class="approve" onclick="approve(5,20000)">Approve MGG</button><button id="buyBtn5" onclick="buy(5)">Recharge P5</button></div>
-<p id="pkgStatus5" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard6" class="card">
-<h3>P6 - 50,000 MGG</h3>
-<p>Affiliate: 10 | Loyalty Cap: 150,000 | Community Cap: 5,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">30,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP6">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG6">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">10,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP6">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">5,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP6">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC6">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD6">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn6" class="approve" onclick="approve(6,50000)">Approve MGG</button><button id="buyBtn6" onclick="buy(6)">Recharge P6</button></div>
-<p id="pkgStatus6" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard7" class="card">
-<h3>P7 - 100,000 MGG</h3>
-<p>Affiliate: 20 | Loyalty Cap: 300,000 | Community Cap: 10,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">60,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP7">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG7">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">20,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP7">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">10,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP7">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC7">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD7">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn7" class="approve" onclick="approve(7,100000)">Approve MGG</button><button id="buyBtn7" onclick="buy(7)">Recharge P7</button></div>
-<p id="pkgStatus7" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard8" class="card">
-<h3>P8 - 200,000 MGG</h3>
-<p>Affiliate: 30 | Loyalty Cap: 600,000 | Community Cap: 20,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">120,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP8">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG8">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">40,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP8">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">20,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP8">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC8">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD8">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn8" class="approve" onclick="approve(8,200000)">Approve MGG</button><button id="buyBtn8" onclick="buy(8)">Recharge P8</button></div>
-<p id="pkgStatus8" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard9" class="card">
-<h3>P9 - 500,000 MGG</h3>
-<p>Affiliate: 40 | Loyalty Cap: 1,500,000 | Community Cap: 50,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">300,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP9">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG9">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">100,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP9">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">50,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP9">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC9">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD9">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn9" class="approve" onclick="approve(9,500000)">Approve MGG</button><button id="buyBtn9" onclick="buy(9)">Recharge P9</button></div>
-<p id="pkgStatus9" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard10" class="card">
-<h3>P10 - 1,000,000 MGG</h3>
-<p>Affiliate: 50 | Loyalty Cap: 3,000,000 | Community Cap: 100,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">600,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP10">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG10">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">200,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP10">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">100,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP10">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC10">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD10">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn10" class="approve" onclick="approve(10,1000000)">Approve MGG</button><button id="buyBtn10" onclick="buy(10)">Recharge P10</button></div>
-<p id="pkgStatus10" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard11" class="card">
-<h3>P11 - 2,000,000 MGG</h3>
-<p>Affiliate: 60 | Loyalty Cap: 6,000,000 | Community Cap: 200,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">1,200,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP11">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG11">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">400,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP11">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">200,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP11">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC11">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD11">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn11" class="approve" onclick="approve(11,2000000)">Approve MGG</button><button id="buyBtn11" onclick="buy(11)">Recharge P11</button></div>
-<p id="pkgStatus11" style="color:#00ff88;font-size:12px"></p>
-</div>
-
-<div id="pkgCard12" class="card">
-<h3>P12 - 5,000,000 MGG</h3>
-<p>Affiliate: 70 | Loyalty Cap: 15,000,000 | Community Cap: 500,000</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
-<div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p><h3 style="margin:2px;color:#00aaff">3,000,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP12">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG12">-</b></p></div>
-<div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p><h3 style="margin:2px;color:#00ff88">1,000,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP12">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p></div>
-<div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center"><p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p><h3 style="margin:2px;color:#ff88cc">500,000 MGG</h3><p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP12">-</b></p><p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC12">-</b></p><p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD12">-</b></p></div>
-</div>
-<div class="row"><button id="approveBtn12" class="approve" onclick="approve(12,5000000)">Approve MGG</button><button id="buyBtn12" onclick="buy(12)">Recharge P12</button></div>
-<p id="pkgStatus12" style="color:#00ff88;font-size:12px"></p>
-</div>
-</div>
+<div id="pkgs"></div>
 
 <script>
 const TOKEN="0x7bAFE03A292fEf5bF3c60ae2c924a9956ff1B39D";
 const CONTRACT_ADDR="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9";
 const DEPLOY_BLOCK=204407449;
 const pkgs=[[1,1000,0],[2,2000,1],[3,5000,2],[4,10000,3],[5,20000,5],[6,50000,10],[7,100000,20],[8,200000,30],[9,500000,40],[10,1000000,50],[11,2000000,60],[12,5000000,70]];
-let provider=null, signer=null, userAddr=null, myWalletAddr=null, lastAffCache={addr:"",evts:null};
-const abi=["function buyPackage(uint8 level,address _referrer) external","function triggerAuto(address _user) external","function userId(address) view returns(uint256)","function idToAddress(uint256) view returns(address)","function directCount(address) view returns(uint256)","function getAllLevels(address _user) view returns(uint8[] hasLevels,uint256 totalPendingComm,uint256 totalGrossLoy)","function getStatus(address _user,uint8 level) view returns(tuple(bool has,bool everHad,uint256 loyaltyGrossInCycle,uint256 communityPending,bool isQualifiedNow,uint256 loyaltyCap,bool communityDone) ul,uint256 commPending,uint256 commClaimable,uint256 loyClaimable,uint256 commCap,uint256 upgradeRes)","event Registered(address indexed user,uint256 indexed id,address indexed referrer)","event AffiliateAuto(address indexed to,address indexed from,uint8 level,uint256 amount)"];
-const ercAbi=["function approve(address spender,uint256 amount) external returns(bool)","function balanceOf(address) view returns(uint256)","function allowance(address owner,address spender) view returns(uint256)"];
+let provider=null, signer=null, userAddr=null, myWalletAddr=null, isViewingOther=false;
+const abi=[
+  "function buyPackage(uint8 level,address _referrer) external",
+  "function triggerAuto(address _user) external",
+  "function userId(address) view returns(uint256)",
+  "function idToAddress(uint256) view returns(address)",
+  "function directCount(address) view returns(uint256)",
+  "function getAllLevels(address _user) view returns(uint8[] hasLevels,uint256 totalPendingComm,uint256 totalGrossLoy)",
+  "function getStatus(address _user,uint8 level) view returns(tuple(bool has,bool everHad,uint256 loyaltyGrossInCycle,uint8 retopupCount,uint256 communityPending,bool isQualifiedNow,uint256 loyaltyCap,bool communityDone) ul,uint256 commPending,uint256 commClaimable,uint256 loyClaimable,uint256 commCap,uint256 upgradeRes)",
+  "event Registered(address indexed user,uint256 indexed id,address indexed referrer)",
+  "event AffiliateAuto(address indexed to,address indexed from,uint8 level,uint256 amount)"
+];
+const ercAbi=[
+  "function approve(address spender,uint256 amount) external returns(bool)",
+  "function balanceOf(address) view returns(uint256)",
+  "function allowance(address owner,address spender) view returns(uint256)"
+];
 function el(id){ return document.getElementById(id); }
 function setText(id, val){ let e=el(id); if(e) e.innerText=val; }
+function fmt2(v){
+  try{
+    let n = typeof v === "number" ? v : Number(ethers.utils.formatEther(v || 0));
+    return Number.isFinite(n) ? n.toLocaleString(undefined,{maximumFractionDigits:2}) : "0";
+  }catch(e){ return "0"; }
+}
+function renderPkgCards(){
+  let box = el("pkgs");
+  if(!box) return;
+  box.innerHTML = pkgs.map(([lvl, amt, affReq])=>{
+    let loyCap = amt * 3;
+    let comCap = amt * 0.1;
+    let affAmt = amt * 0.2;
+    return `
+<div id="pkgCard${lvl}" class="card">
+<h3>P${lvl} - ${amt.toLocaleString()} MGG</h3>
+<p>Affiliate: ${affReq} | Loyalty Cap: ${loyCap.toLocaleString()} | Community Cap: ${comCap.toLocaleString()}</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0">
+  <div style="background:#111;border:1px solid #00aaff;border-radius:10px;padding:10px;text-align:center">
+    <p style="margin:2px;color:#aaa;font-size:11px">LOYALTY CASHBACK</p>
+    <h3 style="margin:2px;color:#00aaff">${loyCap.toLocaleString()} MGG</h3>
+    <p style="margin:2px;font-size:12px;color:#fff">My Pending: <b id="loyP${lvl}">-</b></p>
+    <p style="margin:2px;font-size:12px;color:#aaa">My Gross: <b id="loyG${lvl}">-</b></p>
+  </div>
+  <div style="background:#111;border:1px solid #00ff88;border-radius:10px;padding:10px;text-align:center">
+    <p style="margin:2px;color:#aaa;font-size:11px">AFFILIATE CASHBACK</p>
+    <h3 style="margin:2px;color:#00ff88">${affAmt.toLocaleString()} MGG</h3>
+    <p style="margin:2px;font-size:12px;color:#fff">My Earned: <b id="affP${lvl}">-</b></p>
+    <p style="margin:2px;font-size:12px;color:#aaa">Instant to Affiliate</p>
+  </div>
+  <div style="background:#111;border:1px solid #ff88cc;border-radius:10px;padding:10px;text-align:center">
+    <p style="margin:2px;color:#aaa;font-size:11px">COMMUNITY CASHBACK</p>
+    <h3 style="margin:2px;color:#ff88cc">${comCap.toLocaleString()} MGG</h3>
+    <p style="margin:2px;font-size:12px;color:#fff">Pending: <b id="comP${lvl}">-</b></p>
+    <p style="margin:2px;font-size:12px;color:#fff">Claimable: <b id="comC${lvl}">-</b></p>
+    <p style="margin:2px;font-size:12px;color:#aaa">Done: <b id="comD${lvl}">-</b></p>
+  </div>
+  <div style="background:#111;border:1px solid #f5c518;border-radius:10px;padding:10px;text-align:center">
+    <p style="margin:2px;color:#aaa;font-size:11px">LOYALTY RETOPUP</p>
+    <h3 id="loyR${lvl}" style="margin:2px;color:#f5c518">0 / 5</h3>
+    <p style="margin:2px;font-size:12px;color:#fff">Total: <b id="loyRT${lvl}">0</b></p>
+    <p style="margin:2px;font-size:12px;color:#aaa">Cycle Cap: 5</p>
+  </div>
+</div>
+<div class="row"><button id="approveBtn${lvl}" class="approve" onclick="approve(${lvl},${amt})">Approve MGG</button><button id="buyBtn${lvl}" onclick="buy(${lvl})">Recharge P${lvl}</button></div>
+<p id="pkgStatus${lvl}" style="color:#00ff88;font-size:12px"></p>
+</div>`;
+  }).join("");
+}
 const OPBNB_RPCS=["https://opbnb-rpc.publicnode.com","https://opbnb.publicnode.com","https://opbnb.drpc.org","https://1rpc.io/opbnb","https://opbnb-mainnet-rpc.bnbchain.org"];
 let logsProvider=null, logPool=[];
 function withTimeout(p, ms){
@@ -316,8 +234,34 @@ async function initLogPool(contractAddr){
   if(logPool.length>0) logsProvider=new ethers.providers.JsonRpcProvider(logPool[0].url,{chainId:204,name:"opbnb"});
   return logPool;
 }
-async function ensureOpBNB(){ try{ let cid=await provider.send("eth_chainId",[]); let id=parseInt(cid,16); if(id!==204){ try{ await provider.send("wallet_switchEthereumChain",[{chainId:"0xcc"}]); }catch(e){ if(e.code===4902){ await provider.send("wallet_addEthereumChain",[{chainId:"0xcc",chainName:"opBNB Mainnet",nativeCurrency:{name:"BNB",symbol:"BNB",decimals:18},rpcUrls:["https://opbnb-mainnet-rpc.bnbchain.org"],blockExplorerUrls:["https://opbnbscan.com"]}]); } else { alert("Please switch to opBNB Mainnet (204)"); } } } }catch(e){} }
-function getContractAddr(){ let v=el("contractAddr").value; if(!v || v.length<10) return CONTRACT_ADDR; return v; }
+async function ensureOpBNB(strict=false){
+  try{
+    if(!provider) return false;
+    let cid=await provider.send("eth_chainId",[]);
+    let id=parseInt(cid,16);
+    if(id===204) return true;
+    try{
+      await provider.send("wallet_switchEthereumChain",[{chainId:"0xcc"}]);
+      return true;
+    }catch(e){
+      if(e.code===4902){
+        await provider.send("wallet_addEthereumChain",[{chainId:"0xcc",chainName:"opBNB Mainnet",nativeCurrency:{name:"BNB",symbol:"BNB",decimals:18},rpcUrls:["https://opbnb-mainnet-rpc.bnbchain.org"],blockExplorerUrls:["https://opbnbscan.com"]}]);
+        return true;
+      } else if(strict){
+        alert("Please switch to opBNB Mainnet (204)");
+      }
+    }
+  }catch(e){}
+  return false;
+}
+function getContractAddr(){
+  let e=el("contractAddr");
+  let v=e ? (e.value||"").trim() : "";
+  return (v && v.length>=10) ? v : CONTRACT_ADDR;
+}
+function scopedKey(prefix, addr){
+  return prefix+"_"+getContractAddr().toLowerCase()+"_"+(addr||userAddr||"").toLowerCase();
+}
 let lastLogDiag="";
 async function runBatchOnRpc(rpc, cAddr, topics, ranges){
   return await Promise.all(ranges.map(async function(r){
@@ -392,7 +336,7 @@ async function queryInChunks(ct, filter, targetCount, onProgress){
           }
           if(found.length){
             for(let lg of found){
-              let lk=(lg.topics&&lg.topics[1]) ? lg.topics[1].toLowerCase() : ((lg.transactionHash||"")+"_"+(lg.logIndex||0));
+              let lk=(lg.transactionHash||"")+"_"+(lg.logIndex||"")+"_"+((lg.topics&&lg.topics[1])||"").toLowerCase();
               if(!seenLogs[lk]){ seenLogs[lk]=true; all.push(lg); }
             }
           }
@@ -430,18 +374,169 @@ async function fetchAllStatuses(ct, addr){
   let lvls=[1,2,3,4,5,6,7,8,9,10,11,12];
   return Promise.all(lvls.map(l=>ct.getStatus(addr, l).catch(()=>null)));
 }
-function affCacheKey(){ return "mgg_aff_"+userAddr.toLowerCase(); }
-function getAffCache(){ try{ return Number(localStorage.getItem(affCacheKey())||"0"); }catch(e){ return 0; } }
-function saveAffCache(v){ try{ let old=getAffCache(); if(v>old) localStorage.setItem(affCacheKey(), String(v)); }catch(e){} }
-function localOwned(){ try{ if(!userAddr) return []; return JSON.parse(localStorage.getItem("mgg_owned_"+userAddr.toLowerCase())||"[]"); }catch(e){return []} }
-function saveOwned(lvl){ try{ if(!userAddr) return; let k="mgg_owned_"+userAddr.toLowerCase(); let a=JSON.parse(localStorage.getItem(k)||"[]"); if(!a.includes(lvl)) a.push(lvl); localStorage.setItem(k,JSON.stringify(a)); }catch(e){} }
-function lockCard(lvl){ let ab=el("approveBtn"+lvl), bb=el("buyBtn"+lvl), st=el("pkgStatus"+lvl); if(ab){ab.disabled=true; ab.innerText="Approve Done ✓";} if(bb){bb.disabled=true; bb.innerText="P"+lvl+" Bought ✓";} if(st) st.innerText=""; let card=document.getElementById("pkgCard"+lvl); if(card){card.style.border="3px solid #00ff88"; card.style.background="#0a2a15";} }
-async function isAlreadyBought(lvl){ if(localOwned().includes(lvl)||localOwned().includes(String(lvl))) return true; if(!provider||!userAddr) return false; try{ let ct=new ethers.Contract(getContractAddr(),abi,provider); try{ let r=await ct.getAllLevels(userAddr); let arr=r.hasLevels||r[0]||[]; for(let v of arr) if(Number(v)===Number(lvl)) return true; }catch(e){} try{ let s=await ct.getStatus(userAddr,lvl); let has=s.ul?s.ul.has:(s[0]?s[0].has:false); if(has) return true; }catch(e){} }catch(e){} return false; }
-async function autoConnect(){ try{ if(!window.ethereum) return; provider=new ethers.providers.Web3Provider(window.ethereum); await ensureOpBNB(); let accs=await provider.send("eth_accounts",[]); if(accs&&accs.length>0){ signer=provider.getSigner(); userAddr=accs[0]; myWalletAddr=userAddr; setText("addr",userAddr); await refresh(); await resolveRef(); } }catch(e){} }
-async function connect(){ try{ if(!window.ethereum){ alert("Wallet not found"); return; } provider=new ethers.providers.Web3Provider(window.ethereum); await provider.send("eth_requestAccounts",[]); await ensureOpBNB(); signer=provider.getSigner(); userAddr=await signer.getAddress(); myWalletAddr=userAddr; setText("addr",userAddr); setText("viewIdStatus",""); await refresh(); }catch(e){ alert("Connect failed"); } }
-async function viewById(){ let idVal=(el("viewIdInput").value||"").trim(); if(!idVal || !/^[0-9]+$/.test(idVal) || Number(idVal)<=0){ alert("Please enter a valid ID number (e.g. 100001)"); return; } setText("viewIdStatus","Searching..."); try{ let pr=await getReadProvider(); if(!provider) provider=pr; let c=getContractAddr(); let ct=new ethers.Contract(c,abi,pr); let w=await ct.idToAddress(idVal); if(!w || w==="0x0000000000000000000000000000000000000000"){ setText("viewIdStatus","ID #"+idVal+" not found."); return; } userAddr=w; setText("addr","👁️ Viewing ID #"+idVal+": "+w); setText("affTotalList","-"); setText("directCount","-"); setText("viewIdStatus","⏳ Loading data for ID #"+idVal+"..."); await refresh(); await refreshIncome(); await showAffiliates(); setText("viewIdStatus","✅ Loaded ID #"+idVal+" ("+w.slice(0,6)+"..."+w.slice(-4)+")"); }catch(e){ setText("viewIdStatus","Unable to load ID: "+(e&&e.message?e.message.slice(0,120):"Error")); } }
-async function resetToMyWallet(){ if(!myWalletAddr){ setText("viewIdStatus","Please click Connect Wallet first."); return; } userAddr=myWalletAddr; setText("addr",userAddr); setText("viewIdStatus","Switched back to your wallet."); await refresh(); await refreshIncome(); }
-async function updatePackageButtons(){ if(!provider || !userAddr) return; try{ let c=getContractAddr(); let ct=new ethers.Contract(c,abi,provider); let tok=new ethers.Contract(TOKEN,ercAbi,provider); let allow=await tok.allowance(userAddr,c); let allowNum=Number(ethers.utils.formatEther(allow)); let owned=[]; let statuses=await fetchAllStatuses(ct, userAddr); for(let i=0;i<pkgs.length;i++){ let p=pkgs[i]; let lvl=p[0], amt=p[1]; let ab=el("approveBtn"+lvl), bb=el("buyBtn"+lvl), st=el("pkgStatus"+lvl); if(!ab || !bb) continue; let s=statuses[i]; let has=s ? (s.ul?s.ul.has:(s[0]?s[0].has:false)) : false; if(has){ owned.push("P"+lvl+" - "+amt.toLocaleString()+" MGG"); ab.disabled=true; ab.style.opacity="0.4"; ab.innerText="Approve Done ✓"; bb.disabled=true; bb.style.opacity="0.4"; bb.innerText="P"+lvl+" Bought ✓"; if(st) st.innerText="P"+lvl+" Already Bought"; } else if(allowNum >= amt){ ab.disabled=true; ab.style.opacity="0.6"; ab.innerText="Approve Done ✓ - Now Press Buy"; bb.disabled=false; bb.style.opacity="1"; if(st) st.innerText="Approve Done - Now Press Buy"; } else { ab.disabled=false; ab.style.opacity="1"; ab.innerText="Approve MGG"; bb.disabled=false; bb.style.opacity="1"; bb.innerText="Recharge P"+lvl; if(st) st.innerText=""; } } let mp=el("myPkgs"); if(mp){ if(owned.length===0){ mp.innerHTML='<p style="color:#ff6666">No Package Bought Yet - Start From P1</p>'; } else { mp.innerHTML='<p style="color:#00ff88;font-size:18px;font-weight:bold">'+owned.join("  |  ")+'</p><p style="color:#aaa;font-size:12px">Green packages are yours</p>'; } } for(let i=0;i<pkgs.length;i++){ let card=document.getElementById("pkgCard"+pkgs[i][0]); if(card){ if(owned.some(o=>o.startsWith("P"+pkgs[i][0]+" "))){ card.style.border="3px solid #00ff88"; card.style.background="#0a2a15"; } else { card.style.border="1px solid #f5c518"; card.style.background="#1a1a1a"; } } } }catch(e){} }
+function getAffCache(addr=userAddr){
+  try{ if(!addr) return 0; return Number(localStorage.getItem(scopedKey("mgg_aff", addr))||"0"); }catch(e){ return 0; }
+}
+function saveAffCache(v, addr=userAddr){
+  try{ if(!addr || !Number.isFinite(v)) return; localStorage.setItem(scopedKey("mgg_aff", addr), String(v)); }catch(e){}
+}
+function localOwned(addr=userAddr){
+  try{ if(!addr) return []; return JSON.parse(localStorage.getItem(scopedKey("mgg_owned", addr))||"[]"); }catch(e){ return []; }
+}
+function saveOwned(lvl, addr=userAddr){
+  try{
+    if(!addr) return;
+    let k=scopedKey("mgg_owned", addr);
+    let a=JSON.parse(localStorage.getItem(k)||"[]");
+    if(!a.includes(lvl)) a.push(lvl);
+    localStorage.setItem(k, JSON.stringify(a));
+  }catch(e){}
+}
+function lockCard(lvl){
+  let ab=el("approveBtn"+lvl), bb=el("buyBtn"+lvl), st=el("pkgStatus"+lvl);
+  if(ab){ab.disabled=true; ab.innerText="Approve Done ✓";}
+  if(bb){bb.disabled=true; bb.innerText="P"+lvl+" Bought ✓";}
+  if(st) st.innerText="";
+  let card=el("pkgCard"+lvl);
+  if(card){card.style.border="3px solid #00ff88"; card.style.background="#0a2a15";}
+}
+async function isAlreadyBought(lvl){
+  if(localOwned().includes(lvl)||localOwned().includes(String(lvl))) return true;
+  if(!provider||!userAddr) return false;
+  try{
+    let ct=new ethers.Contract(getContractAddr(),abi,provider);
+    let r=await ct.getAllLevels(userAddr);
+    let arr=r.hasLevels||r[0]||[];
+    for(let v of arr) if(Number(v)===Number(lvl)) return true;
+  }catch(e){}
+  try{
+    let ct=new ethers.Contract(getContractAddr(),abi,provider);
+    let s=await ct.getStatus(userAddr,lvl);
+    let has=s.ul?s.ul.has:(s[0]?s[0].has:false);
+    if(has) return true;
+  }catch(e){}
+  return false;
+}
+async function autoConnect(){
+  try{
+    if(!window.ethereum) return;
+    provider=new ethers.providers.Web3Provider(window.ethereum);
+    await ensureOpBNB(false);
+    let accs=await provider.send("eth_accounts",[]);
+    if(accs&&accs.length>0){
+      signer=provider.getSigner();
+      userAddr=accs[0];
+      myWalletAddr=userAddr;
+      isViewingOther=false;
+      setText("addr",userAddr);
+      await refresh();
+      await resolveRef();
+    }
+  }catch(e){}
+}
+async function connect(){
+  try{
+    if(!window.ethereum){ alert("Wallet not found"); return; }
+    provider=new ethers.providers.Web3Provider(window.ethereum);
+    await provider.send("eth_requestAccounts",[]);
+    await ensureOpBNB(true);
+    signer=provider.getSigner();
+    userAddr=await signer.getAddress();
+    myWalletAddr=userAddr;
+    isViewingOther=false;
+    setText("addr",userAddr);
+    setText("viewIdStatus","");
+    await refresh();
+    await refreshIncome();
+  }catch(e){ alert("Connect failed"); }
+}
+async function viewById(){
+  let idVal=(el("viewIdInput").value||"").trim();
+  if(!idVal || !/^[0-9]+$/.test(idVal) || Number(idVal)<=0){
+    alert("Please enter a valid ID number (e.g. 100001)");
+    return;
+  }
+  setText("viewIdStatus","Searching...");
+  try{
+    let pr=await getReadProvider();
+    if(!provider) provider=pr;
+    let ct=new ethers.Contract(getContractAddr(),abi,pr);
+    let w=await ct.idToAddress(idVal);
+    if(!w || w==="0x0000000000000000000000000000000000000000"){
+      setText("viewIdStatus","ID #"+idVal+" not found.");
+      return;
+    }
+    userAddr=w;
+    isViewingOther = myWalletAddr ? (w.toLowerCase() !== myWalletAddr.toLowerCase()) : true;
+    setText("addr","👁️ Viewing ID #"+idVal+": "+w);
+    setText("affTotalList","-");
+    setText("directCount","-");
+    setText("viewIdStatus","⏳ Loading data for ID #"+idVal+"...");
+    await refresh();
+    await refreshIncome();
+    await showAffiliates({skipIncomeRefresh:true});
+    setText("viewIdStatus","✅ Loaded ID #"+idVal+" ("+w.slice(0,6)+"..."+w.slice(-4)+")");
+  }catch(e){
+    setText("viewIdStatus","Unable to load ID: "+(e&&e.message?e.message.slice(0,120):"Error"));
+  }
+}
+async function resetToMyWallet(){
+  if(!myWalletAddr){ setText("viewIdStatus","Please click Connect Wallet first."); return; }
+  userAddr=myWalletAddr;
+  isViewingOther=false;
+  setText("addr",userAddr);
+  setText("viewIdStatus","Switched back to your wallet.");
+  await refresh();
+  await refreshIncome();
+  await showAffiliates({skipIncomeRefresh:true});
+}
+async function updatePackageButtons(){
+  if(!provider || !userAddr) return;
+  try{
+    let c=getContractAddr();
+    let ct=new ethers.Contract(c,abi,provider);
+    let tok=new ethers.Contract(TOKEN,ercAbi,provider);
+    let allowNum = (!isViewingOther) ? Number(ethers.utils.formatEther(await tok.allowance(userAddr,c))) : 0;
+    let owned=[];
+    let statuses=await fetchAllStatuses(ct, userAddr);
+    for(let i=0;i<pkgs.length;i++){
+      let p=pkgs[i]; let lvl=p[0], amt=p[1];
+      let ab=el("approveBtn"+lvl), bb=el("buyBtn"+lvl), st=el("pkgStatus"+lvl);
+      if(!ab || !bb) continue;
+      let s=statuses[i];
+      let has=s ? (s.ul?s.ul.has:(s[0]?s[0].has:false)) : false;
+      if(has){
+        owned.push("P"+lvl+" - "+amt.toLocaleString()+" MGG");
+        ab.disabled=true; ab.style.opacity="0.4"; ab.innerText="Approve Done ✓";
+        bb.disabled=true; bb.style.opacity="0.4"; bb.innerText="P"+lvl+" Bought ✓";
+        if(st) st.innerText="P"+lvl+" Already Bought";
+      } else if(isViewingOther){
+        ab.disabled=true; bb.disabled=true;
+        if(st) st.innerText="View-only mode (My Wallet to buy)";
+      } else if(allowNum >= amt){
+        ab.disabled=true; ab.style.opacity="0.6"; ab.innerText="Approve Done ✓ - Now Press Buy";
+        bb.disabled=false; bb.style.opacity="1";
+        if(st) st.innerText="Approve Done - Now Press Buy";
+      } else {
+        ab.disabled=false; ab.style.opacity="1"; ab.innerText="Approve MGG";
+        bb.disabled=false; bb.style.opacity="1"; bb.innerText="Recharge P"+lvl;
+        if(st) st.innerText="";
+      }
+    }
+    let mp=el("myPkgs");
+    if(mp){
+      if(owned.length===0){ mp.innerHTML='<p style="color:#ff6666">No Package Bought Yet - Start From P1</p>'; }
+      else { mp.innerHTML='<p style="color:#00ff88;font-size:18px;font-weight:bold">'+owned.join("  |  ")+'</p><p style="color:#aaa;font-size:12px">Green packages are yours</p>'; }
+    }
+    for(let i=0;i<pkgs.length;i++){
+      let card=el("pkgCard"+pkgs[i][0]);
+      if(card){
+        if(owned.some(o=>o.startsWith("P"+pkgs[i][0]+" "))){ card.style.border="3px solid #00ff88"; card.style.background="#0a2a15"; }
+        else { card.style.border="1px solid #f5c518"; card.style.background="#1a1a1a"; }
+      }
+    }
+  }catch(e){}
+}
 async function refresh(){
   if(!userAddr) return;
   let rl=el("refLink");
@@ -455,42 +550,110 @@ async function refresh(){
     setText("bnbBal",ethers.utils.formatEther(b).slice(0,8));
     let tok=new ethers.Contract(TOKEN,ercAbi,provider);
     let mb=await tok.balanceOf(userAddr);
-    setText("mggBal",Number(ethers.utils.formatEther(mb)).toLocaleString());
-    let c=getContractAddr();
-    let ct=new ethers.Contract(c,abi,provider);
+    setText("mggBal",fmt2(mb));
+    let ct=new ethers.Contract(getContractAddr(),abi,provider);
     let id=await ct.userId(userAddr);
     setText("myId",id.toString());
     await updatePackageButtons();
   }catch(e){}
 }
-async function approve(lvl,amt){ if(!signer){ alert("Please connect your wallet first!"); return; } if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; } let ab=el("approveBtn"+lvl); if(ab){ab.disabled=true; ab.innerText="Approving... Wait";} try{ let c=getContractAddr(); let tok=new ethers.Contract(TOKEN,ercAbi,signer); let tx=await tok.approve(c,ethers.utils.parseEther(amt.toString())); await tx.wait(); alert("Approve Done"); await refresh(); await updatePackageButtons(); }catch(e){ alert("Approve Failed"); if(ab){ab.disabled=false; ab.innerText="Approve MGG";} } }
-async function buy(lvl){ if(!signer){ alert("Please connect your wallet first!"); return; } if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; } let bb=el("buyBtn"+lvl); if(bb){bb.disabled=true; bb.innerText="Buying... Wait";} try{ let c=getContractAddr(); let raw=(el("referrer").value||"").trim(); let ref="0x0000000000000000000000000000000000000000"; if(raw.startsWith("0x") && raw.length===42){ ref=raw; } if(userAddr && ref.toLowerCase()===userAddr.toLowerCase()){ alert("SELF REFER NOT ALLOWED!"); el("referrer").value="0x0000000000000000000000000000000000000000"; if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;} return; } let ct=new ethers.Contract(c,abi,signer); let tx=await ct.buyPackage(lvl,ref); await tx.wait(); saveOwned(lvl); lockCard(lvl); alert("Buy Done"); await refresh(); }catch(e){ let msg=(e && e.message) ? e.message : String(e); alert("BUY FAILED: "+msg.slice(0,500)); if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;} } }
-async function triggerAuto(){ if(!signer){ alert("Please connect your wallet first!"); return; } setText("loyStatus","⏳ Sending transaction..."); try{ let c=getContractAddr(); let ct=new ethers.Contract(c,abi,signer); let tx=await ct.triggerAuto(userAddr); setText("loyStatus","⏳ Confirming..."); await tx.wait(); setText("loyStatus","✅ Completed!"); alert("LIVE Done - Loyalty credited!"); await refreshIncome(); await refresh(); }catch(e){ setText("loyStatus","❌ Failed"); alert("Transaction failed. Try again."); } }
-async function updatePerPackage(ct, statuses){
+async function approve(lvl,amt){
+  if(!signer){ alert("Please connect your wallet first!"); return; }
+  if(isViewingOther){ alert("Switch to My Wallet first."); return; }
+  if(!(await ensureOpBNB(true))) return;
+  if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; }
+  let ab=el("approveBtn"+lvl);
+  if(ab){ab.disabled=true; ab.innerText="Approving... Wait";}
   try{
-    let fmt2=(v)=>{ try{return Number(ethers.utils.formatEther(v)).toLocaleString(undefined,{maximumFractionDigits:2});}catch(e){return "0";} };
+    let c=getContractAddr();
+    let tok=new ethers.Contract(TOKEN,ercAbi,signer);
+    let tx=await tok.approve(c,ethers.utils.parseEther(amt.toString()));
+    await tx.wait();
+    alert("Approve Done");
+    await refresh();
+  }catch(e){
+    alert("Approve Failed");
+    if(ab){ab.disabled=false; ab.innerText="Approve MGG";}
+  }
+}
+async function buy(lvl){
+  if(!signer){ alert("Please connect your wallet first!"); return; }
+  if(isViewingOther){ alert("Switch to My Wallet first."); return; }
+  if(!(await ensureOpBNB(true))) return;
+  if(await isAlreadyBought(lvl)){ lockCard(lvl); await updatePackageButtons(); return; }
+  let bb=el("buyBtn"+lvl);
+  if(bb){bb.disabled=true; bb.innerText="Buying... Wait";}
+  try{
+    let c=getContractAddr();
+    let raw=(el("referrer").value||"").trim();
+    let ref="0x0000000000000000000000000000000000000000";
+    if(/^0x[a-fA-F0-9]{40}$/.test(raw)) ref=ethers.utils.getAddress(raw);
+    if(userAddr && ref.toLowerCase()===userAddr.toLowerCase()){
+      alert("SELF REFER NOT ALLOWED!");
+      el("referrer").value="0x0000000000000000000000000000000000000000";
+      if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;}
+      return;
+    }
+    let ct=new ethers.Contract(c,abi,signer);
+    let tx=await ct.buyPackage(lvl,ref);
+    await tx.wait();
+    saveOwned(lvl);
+    lockCard(lvl);
+    alert("Buy Done");
+    await refresh();
+  }catch(e){
+    let msg=(e && e.message) ? e.message : String(e);
+    alert("BUY FAILED: "+msg.slice(0,500));
+    if(bb){bb.disabled=false; bb.innerText="Recharge P"+lvl;}
+  }
+}
+async function triggerAuto(){
+  if(!signer){ alert("Please connect your wallet first!"); return; }
+  if(!(await ensureOpBNB(true))) return;
+  setText("loyStatus","⏳ Sending transaction...");
+  try{
+    let ct=new ethers.Contract(getContractAddr(),abi,signer);
+    let tx=await ct.triggerAuto(userAddr);
+    setText("loyStatus","⏳ Confirming...");
+    await tx.wait();
+    setText("loyStatus","✅ Completed!");
+    alert("LIVE Done - Loyalty credited!");
+    await refreshIncome();
+    await refresh();
+  }catch(e){
+    setText("loyStatus","❌ Failed");
+    alert("Transaction failed. Try again.");
+  }
+}
+async function updatePerPackage(statuses){
+  try{
+    let totalRetopup=0;
     for(let lvl=1; lvl<=12; lvl++){
       let st=statuses ? statuses[lvl-1] : null;
       if(!st) continue;
       setText("loyP"+lvl, fmt2(st.loyClaimable));
       setText("loyG"+lvl, st.ul?fmt2(st.ul.loyaltyGrossInCycle):"0");
-      let cpVal=Math.max(Number(ethers.utils.formatEther(st.commPending||0)), (st.ul&&st.ul.communityPending)?Number(ethers.utils.formatEther(st.ul.communityPending)):0); setText("comP"+lvl, cpVal.toLocaleString(undefined,{maximumFractionDigits:2}));
+      let retop = (st.ul && st.ul.retopupCount !== undefined) ? Number(st.ul.retopupCount) : 0;
+      totalRetopup += retop;
+      setText("loyR"+lvl, retop+" / 5");
+      setText("loyRT"+lvl, totalRetopup);
+      let cpVal=Math.max(Number(ethers.utils.formatEther(st.commPending||0)), (st.ul&&st.ul.communityPending)?Number(ethers.utils.formatEther(st.ul.communityPending)):0);
+      setText("comP"+lvl, fmt2(cpVal));
       setText("comC"+lvl, fmt2(st.commClaimable));
       setText("comD"+lvl, (st.ul&&st.ul.communityDone)?"Yes":"No");
-      let k="mgg_aff_lvl_"+userAddr.toLowerCase()+"_"+lvl;
-      let cached=Number(localStorage.getItem(k)||"0");
-      setText("affP"+lvl, cached>0 ? cached.toLocaleString(undefined,{maximumFractionDigits:2}) : "-");
+      let cached=Number(localStorage.getItem(scopedKey("mgg_aff_lvl_"+lvl, userAddr))||"0");
+      setText("affP"+lvl, cached>0 ? fmt2(cached) : "-");
     }
-    return getAffCache();
+    setText("loyRetopTotal", totalRetopup);
+    return getAffCache(userAddr);
   }catch(e){ return 0; }
 }
-async function refreshIncome(){
+async function refreshIncome(opts={}){
   if(!provider || !userAddr){ alert("Connect Wallet first"); return; }
   try{
-    let c=getContractAddr();
-    let ct=new ethers.Contract(c,abi,provider);
+    let ct=new ethers.Contract(getContractAddr(),abi,provider);
     let statuses=await fetchAllStatuses(ct, userAddr);
-    let totalComm=0, totalLoy=0, activeLvls=0, comHtml="", loyHtml="";
+    let totalComm=0, totalLoy=0, totalRetopup=0, activeLvls=0, comHtml="", loyHtml="";
     for(let i=0; i<12; i++){
       let st=statuses[i];
       if(!st) continue;
@@ -498,43 +661,37 @@ async function refreshIncome(){
       let commClaim=Number(ethers.utils.formatEther(st.commClaimable||0));
       let loyClaim=Number(ethers.utils.formatEther(st.loyClaimable||0));
       let loyGross=(st.ul&&st.ul.loyaltyGrossInCycle)?Number(ethers.utils.formatEther(st.ul.loyaltyGrossInCycle)):0;
-      let loyCap=(st.ul&&st.ul.loyaltyCap)?Number(ethers.utils.formatEther(st.ul.loyaltyCap)):0;
       let has=st.ul ? (st.ul.has || st.ul.everHad) : false;
-      if(has || commPending>0 || commClaim>0 || loyClaim>0 || loyGross>0){
+      let retop = (st.ul && st.ul.retopupCount !== undefined) ? Number(st.ul.retopupCount) : 0;
+      if(has || commPending>0 || commClaim>0 || loyClaim>0 || loyGross>0 || retop>0){
         activeLvls++;
+        totalRetopup += retop;
         let cLvlAmt = commPending + commClaim;
         let lLvlAmt = loyClaim + loyGross;
         totalComm += cLvlAmt;
         totalLoy += lLvlAmt;
         let cState = (st.ul && st.ul.has) ? "Active" : "Done";
-        let capMgg = (pkgs[i] ? pkgs[i][1] * 3 : 0); let retop = (capMgg > 0) ? Math.floor(lLvlAmt / capMgg) : 0;
-        comHtml += '<div>Level '+(i+1)+': <b style="color:#ff88cc">'+cLvlAmt.toLocaleString(undefined,{maximumFractionDigits:2})+' MGG</b> <span style="color:#aaa">('+cState+')</span></div>';
-        loyHtml += '<div>Level '+(i+1)+': <b style="color:#00aaff">'+lLvlAmt.toLocaleString(undefined,{maximumFractionDigits:2})+' MGG</b> <span style="color:#aaa">(Retopup '+retop+'/5)</span></div>';
+        comHtml += '<div>Level '+(i+1)+': <b style="color:#ff88cc">'+fmt2(cLvlAmt)+' MGG</b> <span style="color:#aaa">('+cState+')</span></div>';
+        loyHtml += '<div>Level '+(i+1)+': <b style="color:#00aaff">'+fmt2(lLvlAmt)+' MGG</b> <span style="color:#aaa">(Retopup '+retop+'/5)</span></div>';
       }
     }
     setText("comPkgLevels", activeLvls+" Levels");
-    setText("loyPkgLevels", activeLvls+" Levels");
-    setText("comPkgTotal", totalComm.toLocaleString(undefined,{maximumFractionDigits:2})+" MGG");
-    setText("loyPkgTotal", totalLoy.toLocaleString(undefined,{maximumFractionDigits:2})+" MGG");
+    setText("loyPkgLevels", activeLvls+" Levels • Retopup: "+totalRetopup);
+    setText("loyRetopTotal", totalRetopup);
+    setText("comPkgTotal", fmt2(totalComm)+" MGG");
+    setText("loyPkgTotal", fmt2(totalLoy)+" MGG");
     if(el("comPkgBreakdown")) el("comPkgBreakdown").innerHTML = comHtml || '<span style="color:#888">No active levels</span>';
     if(el("loyPkgBreakdown")) el("loyPkgBreakdown").innerHTML = loyHtml || '<span style="color:#888">No active levels</span>';
-    let cachedAff=getAffCache();
-    setText("comBonusBox", totalComm.toLocaleString()+" MGG");
-    setText("loyBonusBox", totalLoy.toLocaleString()+" MGG");
-    setText("comPending", totalComm.toLocaleString());
-    setText("loyPending", totalLoy.toLocaleString());
-    setText("affBonus", cachedAff.toLocaleString()+" MGG");
-    let preTotal=totalComm+totalLoy+cachedAff;
-    setText("totalBonus", preTotal.toLocaleString()+" MGG");
-    setText("totalIncome", preTotal.toLocaleString()+" MGG");
-
-    let affStored=await updatePerPackage(ct, statuses);
-    saveAffCache(affStored);
-    affStored=Math.max(affStored, getAffCache());
-    setText("affBonus", affStored.toLocaleString()+" MGG");
-    let total=totalComm+totalLoy+affStored;
-    setText("totalBonus", total.toLocaleString()+" MGG");
-    setText("totalIncome", total.toLocaleString()+" MGG");
+    let affVal = await updatePerPackage(statuses);
+    if(opts.affOverride !== undefined) affVal = opts.affOverride;
+    setText("comBonusBox", fmt2(totalComm)+" MGG");
+    setText("loyBonusBox", fmt2(totalLoy)+" MGG");
+    setText("comPending", fmt2(totalComm));
+    setText("loyPending", fmt2(totalLoy));
+    setText("affBonus", fmt2(affVal)+" MGG");
+    let total=totalComm+totalLoy+affVal;
+    setText("totalBonus", fmt2(total)+" MGG");
+    setText("totalIncome", fmt2(total)+" MGG");
   }catch(e){ alert("Cashback Check Failed: "+e.message.slice(0,300)); }
 }
 function renderAffTable(rows){
@@ -545,7 +702,7 @@ function renderAffTable(rows){
     h+='<td style="padding:7px 3px;color:#00ff88;font-weight:bold;white-space:nowrap">#'+r.id+'</td>';
     h+='<td style="padding:7px 3px;color:#fff;white-space:nowrap">'+r.w.slice(0,6)+'...'+r.w.slice(-4)+'</td>';
     h+='<td style="padding:7px 3px;color:#ccc">'+(r.levelsText||'-')+'</td>';
-    h+='<td style="padding:7px 3px;color:#f5c518;font-weight:bold;text-align:right;white-space:nowrap">+'+r.amt.toLocaleString()+' MGG</td>';
+    h+='<td style="padding:7px 3px;color:#f5c518;font-weight:bold;text-align:right;white-space:nowrap">+'+fmt2(r.amt)+' MGG</td>';
     h+='</tr>';
   }
   h+='</tbody></table></div>';
@@ -554,102 +711,88 @@ function renderAffTable(rows){
 async function getAffDetails(ct, w){
   let pkgAmt={};
   for(let p of pkgs) pkgAmt[p[0]]=p[1];
-  let lvls=[];
-  let amt=0;
+  let lvls=[], amt=0;
   try{
     let res=await ct.getAllLevels(w);
     let arr=res.hasLevels||res[0]||[];
-    for(let v of arr){
-      let n=Number(v);
-      if(!lvls.includes(n)) lvls.push(n);
-    }
+    for(let v of arr){ let n=Number(v); if(!lvls.includes(n)) lvls.push(n); }
     lvls.sort((a,b)=>a-b);
     for(let n of lvls) amt += (pkgAmt[n]||0)*0.2;
   }catch(e){}
   return { levelsText: lvls.length ? lvls.map(n=>"L"+n).join(", ") : "-", amt: amt, lvls: lvls };
 }
-async function showAffiliates(){
+async function showAffiliates(opts={}){
   if(!provider || !userAddr){ alert("Connect Wallet first"); return; }
   let al=el("affList");
   if(al) al.innerHTML='<p style="color:#f5c518;font-size:12px">⏳ Loading affiliates list...</p>';
   try{
-    let c=getContractAddr();
-    let ct=new ethers.Contract(c,abi,provider);
+    let ct=new ethers.Contract(getContractAddr(),abi,provider);
     let regFilter=ct.filters.Registered(null, null, userAddr);
     let dcTarget=0;
-    try{ let cPre=await ct.directCount(userAddr); dcTarget=Number(cPre.toString()); setText("directCount", dcTarget.toString()); }catch(e){}
-    let listKey="mgg_aff_rows_v2_"+userAddr.toLowerCase();
+    try{ dcTarget=Number((await ct.directCount(userAddr)).toString()); setText("directCount", dcTarget.toString()); }catch(e){}
+    let listKey=scopedKey("mgg_aff_rows_v2", userAddr);
     let cachedBase=[];
     try{ cachedBase=JSON.parse(localStorage.getItem(listKey)||"[]"); }catch(e){}
     let baseRows=[];
     if(dcTarget > 0 && cachedBase.length >= dcTarget){
       baseRows=cachedBase.map(r=>({w:r.w, id:r.id}));
     } else {
-    let regEvts=await queryInChunks(ct, regFilter, dcTarget, function(found, curBlk, topBlk, partial){
-      if(al){
-        let ph='<p style="color:#f5c518;font-size:12px">⏳ Scanning... Found: '+found+'/'+(dcTarget||"?")+' (Block '+curBlk+' / '+topBlk+')</p>';
-        if(partial && partial.length){
-          let seenP={};
-          for(let e of partial){
-            let w = (e.args && e.args.user) ? e.args.user : ethers.utils.getAddress("0x"+e.topics[1].slice(26));
-            let id = (e.args && e.args.id) ? e.args.id.toString() : ethers.BigNumber.from(e.topics[2]).toString();
-            if(seenP[w.toLowerCase()]) continue;
-            seenP[w.toLowerCase()]=true;
-            ph += '<div style="background:#111;border:1px solid #00ff88;border-radius:6px;padding:5px 6px;margin:3px 0;font-size:12px"><b style="color:#00ff88">#'+id+'</b> | '+w.slice(0,8)+'...'+w.slice(-6)+'</div>';
+      let regEvts=await queryInChunks(ct, regFilter, dcTarget, function(found, curBlk, topBlk, partial){
+        if(al){
+          let ph='<p style="color:#f5c518;font-size:12px">⏳ Scanning... Found: '+found+'/'+(dcTarget||"?")+' (Block '+curBlk+' / '+topBlk+')</p>';
+          if(partial && partial.length){
+            let seenP={};
+            for(let e of partial){
+              let w = (e.args && e.args.user) ? e.args.user : ethers.utils.getAddress("0x"+e.topics[1].slice(26));
+              let id = (e.args && e.args.id) ? e.args.id.toString() : ethers.BigNumber.from(e.topics[2]).toString();
+              if(seenP[w.toLowerCase()]) continue;
+              seenP[w.toLowerCase()]=true;
+              ph += '<div style="background:#111;border:1px solid #00ff88;border-radius:6px;padding:5px 6px;margin:3px 0;font-size:12px"><b style="color:#00ff88">#'+id+'</b> | '+w.slice(0,8)+'...'+w.slice(-6)+'</div>';
+            }
           }
+          al.innerHTML=ph;
         }
-        al.innerHTML=ph;
+      });
+      let seen={};
+      for(let e of regEvts){
+        let w = (e.args && e.args.user) ? e.args.user : ethers.utils.getAddress("0x"+e.topics[1].slice(26));
+        let id = (e.args && e.args.id) ? e.args.id.toString() : ethers.BigNumber.from(e.topics[2]).toString();
+        let wl=w.toLowerCase();
+        if(seen[wl]) continue;
+        seen[wl]=true;
+        baseRows.push({w:w, id:id});
       }
-    });
-    let seen={};
-    baseRows=[];
-    for(let e of regEvts){
-      let w = (e.args && e.args.user) ? e.args.user : ethers.utils.getAddress("0x"+e.topics[1].slice(26));
-      let id = (e.args && e.args.id) ? e.args.id.toString() : ethers.BigNumber.from(e.topics[2]).toString();
-      let wl=w.toLowerCase();
-      if(seen[wl]) continue;
-      seen[wl]=true;
-      baseRows.push({w:w, id:id});
-    }
-    if(dcTarget > 0 && baseRows.length < dcTarget){
-      try{
-        if(al) al.innerHTML='<p style="color:#f5c518;font-size:12px">⏳ Searching remaining member in AffiliateAuto...</p>';
-        let affFilter=ct.filters.AffiliateAuto(userAddr, null, null);
-        let affEvts=await queryInChunks(ct, affFilter, 0, function(found, cLo, cHi){
-          if(al) al.innerHTML='<p style="color:#f5c518;font-size:12px">⏳ Scanning AffiliateAuto... Block '+cLo+' <-> '+cHi+'</p>';
-        });
-        for(let ae of affEvts){
-          let fw=(ae.args && ae.args.from) ? ae.args.from : ethers.utils.getAddress("0x"+ae.topics[2].slice(26));
-          let fwl=fw.toLowerCase();
-          if(!seen[fwl]){
-            seen[fwl]=true;
-            let fid="-";
-            try{ let uid=await ct.userId(fw); fid=uid.toString(); }catch(e){}
-            baseRows.push({w:fw, id:fid});
+      if(dcTarget > 0 && baseRows.length < dcTarget){
+        try{
+          let affFilter=ct.filters.AffiliateAuto(userAddr, null, null);
+          let affEvts=await queryInChunks(ct, affFilter, 0);
+          for(let ae of affEvts){
+            let fw=(ae.args && ae.args.from) ? ae.args.from : ethers.utils.getAddress("0x"+ae.topics[2].slice(26));
+            let fwl=fw.toLowerCase();
+            if(!seen[fwl]){
+              seen[fwl]=true;
+              let fid="-";
+              try{ fid=(await ct.userId(fw)).toString(); }catch(e){}
+              baseRows.push({w:fw, id:fid});
+            }
           }
-        }
-      }catch(e){}
-    }
+        }catch(e){}
+      }
     }
     let rows=await Promise.all(baseRows.map(async function(r){
       let det=await getAffDetails(ct, r.w);
       return {w:r.w, id:r.id, levelsText:det.levelsText, amt:det.amt, lvls:det.lvls};
     }));
-    try{
-      let savedRows=cachedBase;
-      if(rows.length>0){
-        let map={};
-        for(let sr of savedRows) map[sr.w.toLowerCase()]=sr;
-        for(let r of rows) map[r.w.toLowerCase()]=r;
-        rows=Object.values(map);
-        rows.sort((a,b)=>Number(a.id)-Number(b.id));
-        localStorage.setItem(listKey, JSON.stringify(rows));
-      } else if(savedRows.length>0){
-        rows=savedRows;
-      }
-    }catch(e){}
-    let affByLvl={};
-    let pkgAmtMap={};
+    if(rows.length>0){
+      let map={};
+      for(let sr of cachedBase) map[sr.w.toLowerCase()]=sr;
+      for(let r of rows) map[r.w.toLowerCase()]=r;
+      rows=Object.values(map).sort((a,b)=>Number(a.id)-Number(b.id));
+      try{ localStorage.setItem(listKey, JSON.stringify(rows)); }catch(e){}
+    } else if(cachedBase.length>0){
+      rows=cachedBase;
+    }
+    let affByLvl={}, pkgAmtMap={};
     for(let p of pkgs) pkgAmtMap[p[0]]=p[1];
     for(let r of rows){
       if(r.lvls){
@@ -659,18 +802,17 @@ async function showAffiliates(){
     for(let lv=1; lv<=12; lv++){
       let v=affByLvl[lv]||0;
       if(v>0){
-        try{ localStorage.setItem("mgg_aff_lvl_"+userAddr.toLowerCase()+"_"+lv, String(v)); }catch(e){}
-        setText("affP"+lv, v.toLocaleString(undefined,{maximumFractionDigits:2}));
+        try{ localStorage.setItem(scopedKey("mgg_aff_lvl_"+lv, userAddr), String(v)); }catch(e){}
+        setText("affP"+lv, fmt2(v));
       }
     }
     let affTotal=rows.reduce((s,r)=>s+(r.amt||0), 0);
     let dc=dcTarget||rows.length;
     setText("directCount", dc.toString());
-    saveAffCache(affTotal);
-    affTotal=Math.max(affTotal, getAffCache());
-    setText("affTotalList", affTotal.toLocaleString()+" MGG");
-    setText("affBonus", affTotal.toLocaleString()+" MGG");
-    await refreshIncome();
+    saveAffCache(affTotal, userAddr);
+    setText("affTotalList", fmt2(affTotal)+" MGG");
+    setText("affBonus", fmt2(affTotal)+" MGG");
+    if(!opts.skipIncomeRefresh) await refreshIncome({affOverride: affTotal});
     if(rows.length===0){
       let msg = dc>0
         ? '<p style="color:#ffaa00;font-size:12px">Count is '+dc+' but RPC logs did not load. Press Show My Affiliates again.'+(lastLogDiag?'<br><span style="color:#888">'+lastLogDiag+'</span>':'')+'</p>'
@@ -682,10 +824,31 @@ async function showAffiliates(){
   }catch(e){ alert("Affiliate List Failed: "+e.message.slice(0,300)); }
 }
 function copyAff(){ let i=el("refLink"); i.select(); i.setSelectionRange(0,99999); try{ navigator.clipboard.writeText(i.value); setText("copyMsg","Copied!"); }catch(e){ document.execCommand("copy"); setText("copyMsg","Copied!"); } }
-async function resolveRef(){ try{ let p=new URLSearchParams(location.search); let r=p.get("ref"); if(!r) return; let c=getContractAddr(); if(r.startsWith("0x") && r.length>=42){ el("referrer").value=r; setText("affDisplay","Affiliate from link (Wallet): "+r); return; } if(/^[0-9]+$/.test(r)){ let pr=provider || (window.ethereum ? new ethers.providers.Web3Provider(window.ethereum) : await getReadProvider()); let ct=new ethers.Contract(c,abi,pr); let w=await ct.idToAddress(r); if(w && w!=="0x0000000000000000000000000000000000000000"){ el("referrer").value=w; setText("affDisplay","Affiliate from link: ID "+r+" -> Wallet "+w); } else { setText("affDisplay","Affiliate from link: ID "+r+" - Wallet not found"); } return; } }catch(e){ setText("affDisplay","Unable to read affiliate link"); } }
-window.addEventListener("load",async function(){ let q=new URLSearchParams(location.search); let r=q.get("ref"); if(r){ setText("affDisplay","Affiliate from link: "+r); if(r.startsWith("0x") && r.length===42){ el("referrer").value=r; } } setTimeout(autoConnect,800); setTimeout(resolveRef,500); });
-if(window.ethereum){ window.ethereum.on("accountsChanged", async (a)=>{ if(a&&a.length>0){ userAddr=a[0]; myWalletAddr=userAddr; setText("addr",userAddr); await refresh(); await resolveRef(); } }); window.ethereum.on("chainChanged", ()=>{ location.reload(); }); }
+async function resolveRef(){ try{ let p=new URLSearchParams(location.search); let r=p.get("ref"); if(!r) return; let ct=new ethers.Contract(getContractAddr(),abi,provider||await getReadProvider()); if(/^0x[a-fA-F0-9]{40}$/.test(r)){ el("referrer").value=r; setText("affDisplay","Affiliate from link (Wallet): "+r); return; } if(/^[0-9]+$/.test(r)){ let w=await ct.idToAddress(r); if(w && w!=="0x0000000000000000000000000000000000000000"){ el("referrer").value=w; setText("affDisplay","Affiliate from link: ID "+r+" -> Wallet "+w); } else { setText("affDisplay","Affiliate from link: ID "+r+" - Wallet not found"); } } }catch(e){ setText("affDisplay","Unable to read affiliate link"); } }
+window.addEventListener("load",async function(){
+  renderPkgCards();
+  let q=new URLSearchParams(location.search);
+  let r=q.get("ref");
+  if(r){ setText("affDisplay","Affiliate from link: "+r); if(/^0x[a-fA-F0-9]{40}$/.test(r)) el("referrer").value=r; }
+  setTimeout(autoConnect,800);
+  setTimeout(resolveRef,500);
+});
+if(window.ethereum){
+  window.ethereum.on("accountsChanged", async (a)=>{
+    if(a&&a.length>0){
+      provider=new ethers.providers.Web3Provider(window.ethereum);
+      signer=provider.getSigner();
+      userAddr=a[0];
+      myWalletAddr=userAddr;
+      isViewingOther=false;
+      setText("addr",userAddr);
+      await refresh();
+      await refreshIncome();
+      await resolveRef();
+    }
+  });
+  window.ethereum.on("chainChanged", ()=>{ location.reload(); });
+}
 </script>
 </body>
 </html>
-```
