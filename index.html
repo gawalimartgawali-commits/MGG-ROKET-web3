@@ -45,11 +45,11 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
   <button onclick="refreshIncome()">Refresh Cashback - LIVE</button>
 </div>
 
-<div class="card"><h3>Wallet</h3><button onclick="connect()">Connect Wallet</button><p id="addr">Not Connected</p><p>MGG: <span id="mggBal">-</span> | BNB: <span id="bnbBal">-</span> | ID: <span id="myId">-</span></p><label>Contract Address - Fixed</label><input id="contractAddr" value="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9" readonly style="background:#222;color:#00ff88"><label>Affiliate / Referrer Address</label><p id="affDisplay" style="color:#00ff88;font-size:12px">First user = 0x000...0, Others = link ?ref=</p><input id="referrer" value="0x843162bFc44b13dAAdB13652681b3902332f324D"></div>
+<div class="card"><h3>Wallet</h3><button onclick="connect()">Connect Wallet</button><p id="addr">Not Connected</p><p>MGG: <span id="mggBal">-</span> | BNB: <span id="bnbBal">-</span> | ID: <span id="myId">-</span></p><label>Token Address - Fixed</label><input id="tokenAddr" value="0x7bAFE03A292fEf5bF3c60ae2c924a9956ff1B39D" readonly style="background:#222;color:#f5c518"><label>Contract Address - Fixed</label><input id="contractAddr" value="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9" readonly style="background:#222;color:#00ff88"><label>Affiliate / Referrer Address</label><p id="affDisplay" style="color:#00ff88;font-size:12px">Upline will appear after Connect Wallet or View ID</p><input id="referrer" value="" placeholder="Upline address (auto-loaded or ?ref= link)"></div>
 
 <div class="card" style="border:2px solid #00aaff">
-  <h3 style="color:#00aaff;margin-top:0">🔍 View Account by ID</h3>
-  <input id="viewIdInput" type="number" min="1" placeholder="Enter ID Number (e.g. 100001)">
+  <h3 style="color:#00aaff;margin-top:0">🔍 View Account by ID / Wallet</h3>
+  <input id="viewIdInput" type="text" autocomplete="off" spellcheck="false" placeholder="Enter ID Number (e.g. 100001) or 0x Wallet Address">
   <div class="row">
     <button onclick="viewById()">View ID</button>
     <button class="approve" onclick="resetToMyWallet()">My Wallet</button>
@@ -104,9 +104,10 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #444;background
 <script>
 const TOKEN="0x7bAFE03A292fEf5bF3c60ae2c924a9956ff1B39D";
 const CONTRACT_ADDR="0xC5550a70C1d2865F9FC1028c5f8D8113CEd9dEc9";
+const DEFAULT_REF="0x843162bFc44b13dAAdB13652681b3902332f324D";
 const DEPLOY_BLOCK=204407449;
 const pkgs=[[1,1000,0],[2,2000,1],[3,5000,2],[4,10000,3],[5,20000,5],[6,50000,10],[7,100000,20],[8,200000,30],[9,500000,40],[10,1000000,50],[11,2000000,60],[12,5000000,70]];
-let provider=null, signer=null, userAddr=null, myWalletAddr=null, isViewingOther=false;
+let provider=null, signer=null, userAddr=null, myWalletAddr=null, isViewingOther=false, lastTotalComm=0, lastTotalLoy=0, uplineScanKey="";
 const abi=[
   "function buyPackage(uint8 level,address _referrer) external",
   "function triggerAuto(address _user) external",
@@ -117,6 +118,12 @@ const abi=[
   "function getStatus(address _user,uint8 level) view returns(tuple(bool has,bool everHad,uint256 loyaltyGrossInCycle,uint8 retopupCount,uint256 communityPending,bool isQualifiedNow,uint256 loyaltyCap,bool communityDone) ul,uint256 commPending,uint256 commClaimable,uint256 loyClaimable,uint256 commCap,uint256 upgradeRes)",
   "event Registered(address indexed user,uint256 indexed id,address indexed referrer)",
   "event AffiliateAuto(address indexed to,address indexed from,uint8 level,uint256 amount)"
+];
+const uplineProbeAbi=[
+  "function referrer(address) view returns(address)",
+  "function referrers(address) view returns(address)",
+  "function upline(address) view returns(address)",
+  "function sponsor(address) view returns(address)"
 ];
 const ercAbi=[
   "function approve(address spender,uint256 amount) external returns(bool)",
@@ -214,14 +221,19 @@ async function initLogPool(contractAddr){
       let bRes=await rpcFetch(url, {jsonrpc:"2.0",id:1,method:"eth_blockNumber",params:[]}, 4500);
       if(!bRes || !bRes.result) return null;
       let b=parseInt(bRes.result, 16);
-      let fHex="0x"+Math.max(0,b-50000).toString(16);
       let tHex="0x"+b.toString(16);
-      let gRes=await rpcFetch(url, {jsonrpc:"2.0",id:2,method:"eth_getLogs",params:[{address:contractAddr,topics:[topic0],fromBlock:fHex,toBlock:tHex}]}, 5000);
+      let f100="0x"+Math.max(0,b-100000).toString(16);
+      let g100=await rpcFetch(url, {jsonrpc:"2.0",id:4,method:"eth_getLogs",params:[{address:contractAddr,topics:[topic0],fromBlock:f100,toBlock:tHex}]}, 4500).catch(()=>null);
+      if(g100 && Array.isArray(g100.result)){
+        return {url:url, step:100000, batch:false, latest:b};
+      }
+      let fHex="0x"+Math.max(0,b-50000).toString(16);
+      let gRes=await rpcFetch(url, {jsonrpc:"2.0",id:2,method:"eth_getLogs",params:[{address:contractAddr,topics:[topic0],fromBlock:fHex,toBlock:tHex}]}, 4500).catch(()=>null);
       if(gRes && Array.isArray(gRes.result)){
         return {url:url, step:50000, batch:false, latest:b};
       }
       let f10="0x"+Math.max(0,b-10000).toString(16);
-      let g10=await rpcFetch(url, {jsonrpc:"2.0",id:3,method:"eth_getLogs",params:[{address:contractAddr,topics:[topic0],fromBlock:f10,toBlock:tHex}]}, 5000);
+      let g10=await rpcFetch(url, {jsonrpc:"2.0",id:3,method:"eth_getLogs",params:[{address:contractAddr,topics:[topic0],fromBlock:f10,toBlock:tHex}]}, 4500).catch(()=>null);
       if(g10 && Array.isArray(g10.result)){
         return {url:url, step:10000, batch:false, latest:b};
       }
@@ -310,7 +322,7 @@ async function queryInChunks(ct, filter, targetCount, onProgress){
       let failStreak=0;
       async function stepWork(){
         if(targetCount > 0 && all.length >= targetCount) return;
-        let ranges=takeRanges(2, rpc.step || 50000);
+        let ranges=takeRanges(3, rpc.step || 50000);
         if(ranges.length===0) return;
         let hit429=false;
         try{
@@ -359,7 +371,7 @@ async function queryInChunks(ct, filter, targetCount, onProgress){
           if(failStreak >= 4) return;
           await new Promise(r=>setTimeout(r, 3000));
         } else {
-          await new Promise(r=>setTimeout(r, 350));
+          await new Promise(r=>setTimeout(r, 150));
         }
         if(curLo <= curHi || retryQueue.length > 0) await stepWork();
       }
@@ -417,6 +429,73 @@ async function isAlreadyBought(lvl){
   }catch(e){}
   return false;
 }
+async function showUplineValue(ct, addr, refAddr){
+  if(!refAddr || refAddr==="0x0000000000000000000000000000000000000000"){
+    if(el("referrer")) el("referrer").value="";
+    setText("affDisplay","Upline: None (Top / Root ID)");
+    return;
+  }
+  try{ localStorage.setItem(scopedKey("mgg_upline", addr), refAddr); }catch(e){}
+  if(el("referrer")) el("referrer").value=refAddr;
+  let rid="";
+  try{ let u=await ct.userId(refAddr); if(u && Number(u.toString())>0) rid="ID #"+u.toString()+" | "; }catch(e){}
+  setText("affDisplay","Upline: "+rid+refAddr);
+}
+async function loadUpline(ct, addr, myIdNum, allowLogScan){
+  if(!addr) return;
+  let qRef=new URLSearchParams(location.search).get("ref");
+  if(myIdNum===0 && qRef) return;
+  let cached="";
+  try{ cached=localStorage.getItem(scopedKey("mgg_upline", addr))||""; }catch(e){}
+  if(cached){
+    await showUplineValue(ct, addr, cached);
+    return;
+  }
+  let found=null;
+  let cAddr=getContractAddr();
+  if(provider){
+    for(let sig of uplineProbeAbi){
+      try{
+        let pCt=new ethers.Contract(cAddr, [sig], provider);
+        let fnName=sig.match(/function\s+(\w+)/)[1];
+        let val=await pCt[fnName](addr);
+        if(typeof val==="string" && /^0x[a-fA-F0-9]{40}$/.test(val)){
+          found=val;
+          break;
+        }
+      }catch(e){}
+    }
+  }
+  if(found!==null){
+    await showUplineValue(ct, addr, found);
+    return;
+  }
+  if(myIdNum===0){
+    setText("affDisplay","No upline link — default referrer address will be used");
+    return;
+  }
+  if(!allowLogScan) return;
+  if(uplineScanKey===addr.toLowerCase()) return;
+  uplineScanKey=addr.toLowerCase();
+  setText("affDisplay","Upline: Loading...");
+  try{
+    let regF=ct.filters.Registered(addr, null, null);
+    let evts=await queryInChunks(ct, regF, 1, null);
+    if(evts && evts.length>0){
+      let lg=evts[0];
+      let refAddr=(lg.args && lg.args.referrer) ? lg.args.referrer : (lg.topics && lg.topics[3] ? ethers.utils.getAddress("0x"+lg.topics[3].slice(26)) : null);
+      if(userAddr && userAddr.toLowerCase()===addr.toLowerCase()){
+        await showUplineValue(ct, addr, refAddr);
+      }
+    } else if(userAddr && userAddr.toLowerCase()===addr.toLowerCase()){
+      setText("affDisplay","Upline: Not found in logs");
+    }
+  }catch(e){
+    if(userAddr && userAddr.toLowerCase()===addr.toLowerCase()){
+      setText("affDisplay","Upline: Unable to load");
+    }
+  }
+}
 async function autoConnect(){
   try{
     if(!window.ethereum) return;
@@ -451,9 +530,11 @@ async function connect(){
   }catch(e){ alert("Connect failed"); }
 }
 async function viewById(){
-  let idVal=(el("viewIdInput").value||"").trim();
-  if(!idVal || !/^[0-9]+$/.test(idVal) || Number(idVal)<=0){
-    alert("Please enter a valid ID number (e.g. 100001)");
+  let raw=(el("viewIdInput").value||"").trim();
+  let isId=/^[0-9]+$/.test(raw) && Number(raw)>0;
+  let isAddr=/^0x[a-fA-F0-9]{40}$/.test(raw);
+  if(!isId && !isAddr){
+    alert("Please enter a valid ID number (e.g. 100001) or 0x wallet address.");
     return;
   }
   setText("viewIdStatus","Searching...");
@@ -461,23 +542,32 @@ async function viewById(){
     let pr=await getReadProvider();
     if(!provider) provider=pr;
     let ct=new ethers.Contract(getContractAddr(),abi,pr);
-    let w=await ct.idToAddress(idVal);
-    if(!w || w==="0x0000000000000000000000000000000000000000"){
-      setText("viewIdStatus","ID #"+idVal+" not found.");
-      return;
+    let w="", idLabel="";
+    if(isAddr){
+      w=ethers.utils.getAddress(raw);
+      try{ let u=await ct.userId(w); let un=Number(u.toString()); idLabel=un>0 ? "#"+un : "(Unregistered)"; }catch(e){ idLabel=""; }
+    } else {
+      w=await ct.idToAddress(raw);
+      if(!w || w==="0x0000000000000000000000000000000000000000"){
+        setText("viewIdStatus","ID #"+raw+" not found.");
+        return;
+      }
+      idLabel="#"+raw;
     }
     userAddr=w;
     isViewingOther = myWalletAddr ? (w.toLowerCase() !== myWalletAddr.toLowerCase()) : true;
-    setText("addr","👁️ Viewing ID #"+idVal+": "+w);
+    setText("addr","👁️ Viewing "+idLabel+": "+w);
     setText("affTotalList","-");
     setText("directCount","-");
-    setText("viewIdStatus","⏳ Loading data for ID #"+idVal+"...");
+    setText("affDisplay","Upline: Loading...");
+    if(el("referrer")) el("referrer").value="";
+    setText("viewIdStatus","⏳ Loading data for "+(idLabel||w.slice(0,6)+"...")+"...");
     await refresh();
     await refreshIncome();
     await showAffiliates({skipIncomeRefresh:true});
-    setText("viewIdStatus","✅ Loaded ID #"+idVal+" ("+w.slice(0,6)+"..."+w.slice(-4)+")");
+    setText("viewIdStatus","✅ Loaded "+(idLabel?("ID "+idLabel+" "):"")+"("+w.slice(0,6)+"..."+w.slice(-4)+")");
   }catch(e){
-    setText("viewIdStatus","Unable to load ID: "+(e&&e.message?e.message.slice(0,120):"Error"));
+    setText("viewIdStatus","Unable to load: "+(e&&e.message?e.message.slice(0,120):"Error"));
   }
 }
 async function resetToMyWallet(){
@@ -553,7 +643,9 @@ async function refresh(){
     setText("mggBal",fmt2(mb));
     let ct=new ethers.Contract(getContractAddr(),abi,provider);
     let id=await ct.userId(userAddr);
-    setText("myId",id.toString());
+    let idNum=Number(id.toString());
+    setText("myId",idNum.toString());
+    loadUpline(ct, userAddr, idNum, false);
     await updatePackageButtons();
   }catch(e){}
 }
@@ -586,7 +678,7 @@ async function buy(lvl){
   try{
     let c=getContractAddr();
     let raw=(el("referrer").value||"").trim();
-    let ref="0x0000000000000000000000000000000000000000";
+    let ref=DEFAULT_REF;
     if(/^0x[a-fA-F0-9]{40}$/.test(raw)) ref=ethers.utils.getAddress(raw);
     if(userAddr && ref.toLowerCase()===userAddr.toLowerCase()){
       alert("SELF REFER NOT ALLOWED!");
@@ -636,7 +728,7 @@ async function updatePerPackage(statuses){
       let retop = (st.ul && st.ul.retopupCount !== undefined) ? Number(st.ul.retopupCount) : 0;
       totalRetopup += retop;
       setText("loyR"+lvl, retop+" / 5");
-      setText("loyRT"+lvl, totalRetopup);
+      setText("loyRT"+lvl, retop);
       let cpVal=Math.max(Number(ethers.utils.formatEther(st.commPending||0)), (st.ul&&st.ul.communityPending)?Number(ethers.utils.formatEther(st.ul.communityPending)):0);
       setText("comP"+lvl, fmt2(cpVal));
       setText("comC"+lvl, fmt2(st.commClaimable));
@@ -675,6 +767,8 @@ async function refreshIncome(opts={}){
         loyHtml += '<div>Level '+(i+1)+': <b style="color:#00aaff">'+fmt2(lLvlAmt)+' MGG</b> <span style="color:#aaa">(Retopup '+retop+'/5)</span></div>';
       }
     }
+    lastTotalComm = totalComm;
+    lastTotalLoy = totalLoy;
     setText("comPkgLevels", activeLvls+" Levels");
     setText("loyPkgLevels", activeLvls+" Levels • Retopup: "+totalRetopup);
     setText("loyRetopTotal", totalRetopup);
@@ -724,15 +818,21 @@ async function getAffDetails(ct, w){
 async function showAffiliates(opts={}){
   if(!provider || !userAddr){ alert("Connect Wallet first"); return; }
   let al=el("affList");
-  if(al) al.innerHTML='<p style="color:#f5c518;font-size:12px">⏳ Loading affiliates list...</p>';
+  let listKey=scopedKey("mgg_aff_rows_v2", userAddr);
+  let cachedBase=[];
+  try{ cachedBase=JSON.parse(localStorage.getItem(listKey)||"[]"); }catch(e){}
+  if(cachedBase.length>0 && al){
+    al.innerHTML=renderAffTable(cachedBase);
+    let cTot=cachedBase.reduce((s,r)=>s+(r.amt||0), 0);
+    if(cTot>0) setText("affTotalList", fmt2(cTot)+" MGG");
+  } else if(al){
+    al.innerHTML='<p style="color:#f5c518;font-size:12px">⏳ Loading affiliates list...</p>';
+  }
   try{
     let ct=new ethers.Contract(getContractAddr(),abi,provider);
     let regFilter=ct.filters.Registered(null, null, userAddr);
     let dcTarget=0;
     try{ dcTarget=Number((await ct.directCount(userAddr)).toString()); setText("directCount", dcTarget.toString()); }catch(e){}
-    let listKey=scopedKey("mgg_aff_rows_v2", userAddr);
-    let cachedBase=[];
-    try{ cachedBase=JSON.parse(localStorage.getItem(listKey)||"[]"); }catch(e){}
     let baseRows=[];
     if(dcTarget > 0 && cachedBase.length >= dcTarget){
       baseRows=cachedBase.map(r=>({w:r.w, id:r.id}));
@@ -812,7 +912,13 @@ async function showAffiliates(opts={}){
     saveAffCache(affTotal, userAddr);
     setText("affTotalList", fmt2(affTotal)+" MGG");
     setText("affBonus", fmt2(affTotal)+" MGG");
-    if(!opts.skipIncomeRefresh) await refreshIncome({affOverride: affTotal});
+    if(!opts.skipIncomeRefresh){
+      await refreshIncome({affOverride: affTotal});
+    } else {
+      let tot=lastTotalComm+lastTotalLoy+affTotal;
+      setText("totalBonus", fmt2(tot)+" MGG");
+      setText("totalIncome", fmt2(tot)+" MGG");
+    }
     if(rows.length===0){
       let msg = dc>0
         ? '<p style="color:#ffaa00;font-size:12px">Count is '+dc+' but RPC logs did not load. Press Show My Affiliates again.'+(lastLogDiag?'<br><span style="color:#888">'+lastLogDiag+'</span>':'')+'</p>'
@@ -852,3 +958,4 @@ if(window.ethereum){
 </script>
 </body>
 </html>
+```
